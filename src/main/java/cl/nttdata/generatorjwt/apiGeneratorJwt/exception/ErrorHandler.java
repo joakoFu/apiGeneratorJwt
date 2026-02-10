@@ -25,6 +25,13 @@ public class ErrorHandler {
         return new ResponseEntity<>(result, HttpStatus.UNAUTHORIZED);
     }
 
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Object> handlerRuntimeException(RuntimeException ex) {
+        logger.error(ex.getMessage());
+        HashMap<String, String> result = new HashMap<>();
+        result.put("err", "Token invalid(no existe o ya usado el token)");
+        return new ResponseEntity<>(result, HttpStatus.UNAUTHORIZED);
+    }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handlerDefaultHandler(Exception ex) {
         logger.error(ex.getMessage());

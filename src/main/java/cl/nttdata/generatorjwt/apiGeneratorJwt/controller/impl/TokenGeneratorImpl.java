@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 @RestController
 @AllArgsConstructor
@@ -17,7 +18,6 @@ public class TokenGeneratorImpl implements TokenGenerator {
 
     @Override
     public ResponseEntity<Object> tokenGeneration(String rut) {
-
         HashMap<String,String> token = new HashMap<>();
         token.put("token",tokenGeneratorService.token(rut));
         return new ResponseEntity<>(token, HttpStatus.OK);
@@ -27,6 +27,20 @@ public class TokenGeneratorImpl implements TokenGenerator {
     public ResponseEntity<Object> tokenValidate(String token) {
         HashMap<String,String> result = new HashMap<>();
         result.put("token",tokenValidateService.token(token));
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<Object> privateTokenGenerator(String rut) throws Exception {
+        HashMap<String,String> result = new HashMap<>();
+        result.put("token",tokenGeneratorService.privateToken(rut));
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<Object> publicTokenValidator(String token) throws NoSuchAlgorithmException {
+        HashMap<String,String> result = new HashMap<>();
+        result.put("token",tokenValidateService.publicToken(token));
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }
