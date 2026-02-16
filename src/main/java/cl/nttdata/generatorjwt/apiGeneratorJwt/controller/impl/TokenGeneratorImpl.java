@@ -3,6 +3,8 @@ package cl.nttdata.generatorjwt.apiGeneratorJwt.controller.impl;
 import cl.nttdata.generatorjwt.apiGeneratorJwt.controller.TokenGenerator;
 import cl.nttdata.generatorjwt.apiGeneratorJwt.service.TokenGeneratorService;
 import cl.nttdata.generatorjwt.apiGeneratorJwt.service.TokenValidateService;
+import cl.nttdata.generatorjwt.apiGeneratorJwt.to.req.DatosCliente;
+import cl.nttdata.generatorjwt.apiGeneratorJwt.to.res.PayLoad;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,5 +44,15 @@ public class TokenGeneratorImpl implements TokenGenerator {
         HashMap<String,String> result = new HashMap<>();
         result.put("token",tokenValidateService.publicToken(token));
         return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<PayLoad> crearCliente(DatosCliente datosCliente) {
+        return new ResponseEntity<>(tokenGeneratorService.generarPayload(datosCliente), HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<DatosCliente> desencriptar(PayLoad payLoad) {
+        return new ResponseEntity<>(tokenValidateService.desenriptarMensaje(payLoad), HttpStatus.OK);
     }
 }
